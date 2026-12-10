@@ -1,0 +1,17 @@
+project:
+  type: website
+  resources:
+    - projects/*.html
+
+website:
+  title: "Alejandro Guzman Rivera"
+  navbar:
+    right:
+      - icon: github
+        href: https://github.com/Alejandro-github-mx
+      - icon: linkedin
+        href: https://www.linkedin.com/in/alejandroguzmanrivera/
+
+format:
+  html:
+    theme: cosmo

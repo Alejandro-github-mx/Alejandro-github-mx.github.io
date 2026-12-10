@@ -1,0 +1,20 @@
+---
+title: "Alejandro Guzman Rivera"
+subtitle: "Quantitative researcher · Measurement & data analysis · Warsaw"
+---
+
+I design, audit and validate the instruments that organisations use to measure people: questionnaires, scales and the data pipelines behind them. I come from survey methodology. My focus is checking whether a measure actually captures what it claims to, and whether its results can be trusted.
+
+What sets my work apart is that I bring that same validation rigour to other kinds of data. A performance metric, a sports model or a business KPI is an instrument too, and it deserves the same scrutiny: reliability, agreement with established measures, and clear limits on what it can tell us.
+
+I work in **Python** and **SQL** (DuckDB, pandas, statsmodels) and publish reproducible reports with **Quarto**.
+
+## Projects
+
+**[Validating an expected-goals model against StatsBomb](projects/serie-a-xg.html)**
+A transparent xG model built from open data for the Serie A 2015/16 season, tested for agreement with a proprietary industry model. A simple model matches StatsBomb almost perfectly for player-season totals (ICC = 0.98), but not shot by shot.
+[Report](projects/serie-a-xg.html) · [Code](https://github.com/Alejandro-github-mx/serie-a-xg)
+
+## Contact
+
+[GitHub](https://github.com/Alejandro-github-mx) · [LinkedIn](https://www.linkedin.com/in/alejandroguzmanrivera/)
