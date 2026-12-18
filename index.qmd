@@ -11,6 +11,10 @@ I work in **Python** and **SQL** (DuckDB, pandas, statsmodels) and publish repro
 
 ## Projects
 
+**[Predicting motor insurance claims: GLM vs. gradient boosting](projects/motor-claim-frequency.html)**
+Poisson GLMs and a gradient boosting model on 678,007 French motor insurance policies. The boosted model ranks risk better (Gini 0.331 vs. 0.287) and avoids the GLM's pattern of overcharging safe drivers and undercharging risky ones; the GLM stays easier to explain.
+[Report](projects/motor-claim-frequency.html) · [Code](https://github.com/Alejandro-github-mx/motor-claim-frequency)
+
 **[Validating an expected-goals model against StatsBomb](projects/serie-a-xg.html)**
 A transparent xG model built from open data for the Serie A 2015/16 season, tested for agreement with a proprietary industry model. A simple model matches StatsBomb almost perfectly for player-season totals (ICC = 0.98), but not shot by shot.
 [Report](projects/serie-a-xg.html) · [Code](https://github.com/Alejandro-github-mx/serie-a-xg)
