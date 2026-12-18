@@ -1,5 +1,61 @@
 [
   {
+    "objectID": "projects/motor-claim-frequency.html",
+    "href": "projects/motor-claim-frequency.html",
+    "title": "Does gradient boosting beat a simple GLM at predicting motor claim frequency?",
+    "section": "",
+    "text": "Code: github.com/Alejandro-github-mx/motor-claim-frequency"
+  },
+  {
+    "objectID": "projects/motor-claim-frequency.html#research-question",
+    "href": "projects/motor-claim-frequency.html#research-question",
+    "title": "Does gradient boosting beat a simple GLM at predicting motor claim frequency?",
+    "section": "Research question",
+    "text": "Research question\nDoes a gradient boosting model predict motor claim frequency better than a Poisson GLM, and is the gain worth the loss of transparency?"
+  },
+  {
+    "objectID": "projects/motor-claim-frequency.html#key-findings",
+    "href": "projects/motor-claim-frequency.html#key-findings",
+    "title": "Does gradient boosting beat a simple GLM at predicting motor claim frequency?",
+    "section": "Key findings",
+    "text": "Key findings\n\nThe GBM predicts better on every metric. Compared with the full GLM, its test deviance is 2.0% lower and its Gini coefficient is 15% higher (0.331 vs 0.287).\nRanking is where the GBM gains most. Deviance barely moves because claims are rare and largely random, but the GBM separates low- and high-risk policies noticeably better.\nThe GLM compresses risk. It overcharges the safest drivers (predicted/actual of 1.16 and 1.11 in the two lowest risk deciles) and undercharges risky ones (about 0.92 in deciles 8 and 9). In pricing, this pattern leads to adverse selection. The GBM shows no systematic pattern.\nBonus-malus does most of the work. A GLM with bonus-malus alone achieves about 75% of the improvement of the full GLM over the baseline.\nThe trade-off is transparency. The GLM gives one relativity per factor that underwriters and regulators can check; the GBM doesn’t. A common compromise is to keep the GLM for the tariff and use the GBM to find the interactions and non-linear effects it misses."
+  },
+  {
+    "objectID": "projects/motor-claim-frequency.html#data",
+    "href": "projects/motor-claim-frequency.html#data",
+    "title": "Does gradient boosting beat a simple GLM at predicting motor claim frequency?",
+    "section": "Data",
+    "text": "Data\nFrench motor third-party liability policies (freMTPL2), from OpenML: policies and claim counts (data_id 41214, 678,013 policies) and claim amounts (data_id 41215, 26,639 claims).\n\nData cleaning\n\nClaim counts were recomputed from the claim amounts table. About a quarter of the claims reported in the policies table (9,463) have no matching cost record, mostly for policies with low IDs. Policies without any cost record get zero claims.\nSix policies in the claim amounts table (195 claims) have no matching policy and were left out, because their exposure and risk factors are unknown.\nSix unusual policies with more than five claims were removed. Five of them appear to belong to the same driver, with very short exposures.\nExposure was capped at one year (1,224 policies were above 1), because the data cover a single accounting year.\nThe final dataset has 678,007 policies and 26,383 claims, matching the totals reported in Wüthrich & Merz (2023), Statistical Foundations of Actuarial Learning and its Applications."
+  },
+  {
+    "objectID": "projects/motor-claim-frequency.html#methods",
+    "href": "projects/motor-claim-frequency.html#methods",
+    "title": "Does gradient boosting beat a simple GLM at predicting motor claim frequency?",
+    "section": "Methods",
+    "text": "Methods\n\nTrain/test split (80/20): 542,405 and 135,602 policies.\nBaseline: the overall claim frequency of the training set, applied to every policy.\nPoisson GLMs (statsmodels) with a log link and log(exposure) as an offset:\n\nGLM 1: bonus-malus\nGLM 2: + driver age bands\nGLM 3: + vehicle age, power, fuel, brand, region and log(density). Area was left out because it overlaps with density.\n\nGradient boosting (scikit-learn HistGradientBoostingRegressor, Poisson loss) on claim frequency, weighted by exposure, with the same risk factors.\nEvaluation on the test set: mean Poisson deviance, Gini coefficient (Lorenz curve ordered by predicted frequency) and calibration by risk decile."
+  },
+  {
+    "objectID": "projects/motor-claim-frequency.html#results",
+    "href": "projects/motor-claim-frequency.html#results",
+    "title": "Does gradient boosting beat a simple GLM at predicting motor claim frequency?",
+    "section": "Results",
+    "text": "Results\n\n\n\nModel\nPoisson deviance\nGini\n\n\n\n\nBaseline\n0.2534\n0.000\n\n\nGLM 1 (bonus-malus)\n0.2448\n0.237\n\n\nGLM 2 (+ age)\n0.2442\n0.250\n\n\nGLM 3 (all factors)\n0.2420\n0.287\n\n\nGBM\n0.2370\n0.331\n\n\n\nBoth GLM 3 and the GBM predict the test-set total well: the GBM predicts 5,295 claims against 5,277 observed.\n\n\n\nLorenz curve: the further below the diagonal, the better the model ranks risk.\n\n\n\n\n\nCalibration by risk decile: predicted claims divided by actual claims.\n\n\n\nWhat the GLM says\nAll relativities hold the other factors constant.\n\nEach extra bonus-malus point raises claim frequency by about 2.7%.\nDrivers aged 18-20 have the highest risk; the lowest is at 26-30.\nPetrol cars have about 15% fewer claims than diesel cars.\nDoubling population density raises claim frequency by about 5.4%.\n\n\n\n\nGLM relativities by driver age, with 95% confidence intervals."
+  },
+  {
+    "objectID": "projects/motor-claim-frequency.html#limitations",
+    "href": "projects/motor-claim-frequency.html#limitations",
+    "title": "Does gradient boosting beat a simple GLM at predicting motor claim frequency?",
+    "section": "Limitations",
+    "text": "Limitations\n\nOne row is a policy, not a driver. Some drivers appear to hold several policies, so observations are not fully independent.\nThe claim count correction is an assumption. Claims without a cost record were treated as zero; if those claims were real, frequencies are underestimated for the affected policies.\nOverdispersion. The Pearson chi-square divided by the residual degrees of freedom is about 1.7, so GLM standard errors are somewhat too small. This doesn’t change the conclusions.\nAssociations, not causes. For example, diesel drivers may simply drive more kilometres, which the data don’t record.\nThe youngest drivers are the reference level for age. Because it is the smallest group, all age relativities have similar, fairly wide confidence intervals.\nThe GBM was not tuned. It uses default settings with early stopping; tuning could widen its advantage.\nFrequency only. Claim severity, and therefore the pure premium, is not modelled."
+  },
+  {
+    "objectID": "projects/motor-claim-frequency.html#tools",
+    "href": "projects/motor-claim-frequency.html#tools",
+    "title": "Does gradient boosting beat a simple GLM at predicting motor claim frequency?",
+    "section": "Tools",
+    "text": "Tools\nPython (pandas, statsmodels, scikit-learn, matplotlib), SQL (DuckDB), Jupyter, Git"
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Alejandro Guzman Rivera",
@@ -11,7 +67,7 @@
     "href": "index.html#projects",
     "title": "Alejandro Guzman Rivera",
     "section": "Projects",
-    "text": "Projects\nValidating an expected-goals model against StatsBomb A transparent xG model built from open data for the Serie A 2015/16 season, tested for agreement with a proprietary industry model. A simple model matches StatsBomb almost perfectly for player-season totals (ICC = 0.98), but not shot by shot. Report · Code"
+    "text": "Projects\nPredicting motor insurance claims: GLM vs. gradient boosting Poisson GLMs and a gradient boosting model on 678,007 French motor insurance policies. The boosted model ranks risk better (Gini 0.331 vs. 0.287) and avoids the GLM’s pattern of overcharging safe drivers and undercharging risky ones; the GLM stays easier to explain. Report · Code\nValidating an expected-goals model against StatsBomb A transparent xG model built from open data for the Serie A 2015/16 season, tested for agreement with a proprietary industry model. A simple model matches StatsBomb almost perfectly for player-season totals (ICC = 0.98), but not shot by shot. Report · Code"
   },
   {
     "objectID": "index.html#contact",
