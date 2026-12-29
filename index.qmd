@@ -11,6 +11,14 @@ I work in **Python** and **SQL** (DuckDB, pandas, statsmodels) and publish repro
 
 ## Projects
 
+**[What explains battery drain on Android phones?](projects/android-battery-drain.html)**
+Mixed models on 684,072 discharge sessions from 27,074 real Android phones. The
+specific phone explains more of the variation (27 %) than measured usage (19 %)
+or the Android version (2 %), screen time dominates usage, and the battery
+percentage itself is an uneven measurement that can overstate drain three-fold.
+[Report](projects/android-battery-drain.html) ·
+[Code](https://github.com/Alejandro-github-mx/android-battery-drain)
+
 **[Predicting motor insurance claims: GLM vs. gradient boosting](projects/motor-claim-frequency.html)**
 Poisson GLMs and a gradient boosting model on 678,007 French motor insurance policies. The boosted model ranks risk better (Gini 0.331 vs. 0.287) and avoids the GLM's pattern of overcharging safe drivers and undercharging risky ones; the GLM stays easier to explain.
 [Report](projects/motor-claim-frequency.html) · [Code](https://github.com/Alejandro-github-mx/motor-claim-frequency)
