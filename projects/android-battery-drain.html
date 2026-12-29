@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Alejandro Guzman Rivera">
+<meta name="dcterms.date" content="2026-12-29">
+
+<title>What explains battery drain on Android phones? – Alejandro Guzman Rivera</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Alejandro Guzman Rivera</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Alejandro-github-mx"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/alejandroguzmanrivera/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">What explains battery drain on Android phones?</h1>
+<p class="subtitle lead">The device, the Android version, or how the phone is used — and how the battery measurement itself shapes the answer</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Alejandro Guzman Rivera </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 29, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>Using 49 million battery samples from real Android phones (GreenHub Farmer), I built 684,072 discharge sessions from 27,074 phones and modelled the discharge rate with mixed models, with one random effect per phone.</p>
+<ul>
+<li><strong>The phone matters more than measured usage.</strong> The specific phone explains 27 % of the variation in discharge rate, measured usage 19 % and the Android version only 2 %. The remaining 52 % changes from session to session and is not explained by the data (apps and CPU load are not recorded).</li>
+<li><strong>Screen time is by far the strongest usage factor.</strong> With the same phone, a session with the screen always on drains about 3 times faster (+205 %) than a session with the screen always off.</li>
+<li><strong>Newer Android versions drain less under the same usage</strong> (−30 % on Android 7 vs.&nbsp;Android 4), but raw averages hide this because Android 7 users keep the screen on more.</li>
+<li><strong>The measurement is part of the problem.</strong> The battery percentage is an estimate that is sampled by events, moves in 1 % steps, sometimes jumps, and falls faster when the battery is low. Statistics computed per sample overstate drain three-fold, and part of the differences between brands is measurement quality, not consumption.</li>
+</ul>
+</section>
+<section id="question-and-motivation" class="level2">
+<h2 class="anchored" data-anchor-id="question-and-motivation">Question and motivation</h2>
+<p>In a job interview, I was shown a battery-drain chart of a device and asked what I would do with it. This project answers the question with statistical methods:</p>
+<blockquote class="blockquote">
+<p><strong>What explains battery drain: the device, the Android version, or how it is used?</strong></p>
+</blockquote>
+<p>The approach has five steps: (1) define a discharge rate from consecutive samples; (2) model the expected drain given usage and treat large residuals as anomalous consumption; (3) separate the phone from the user with mixed models; (4) compare Android versions under the same usage; and (5) question the measurement itself.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>The data come from <strong>GreenHub Farmer</strong> (Kaggle), collected by the BatteryHub app. The app records a sample every time the battery level changes, usually every 1 %. Each sample includes the battery state, charger, screen, brightness, network, Bluetooth, location, battery saver and temperature. A separate table describes each phone (model, manufacturer, Android version).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th style="text-align: right;">Samples / units</th>
+<th style="text-align: right;">Phones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raw samples</td>
+<td style="text-align: right;">49,296,315</td>
+<td style="text-align: right;">307,617 registered</td>
+</tr>
+<tr class="even">
+<td>Phones with at least one sample</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">44,115</td>
+</tr>
+<tr class="odd">
+<td>Discharge samples (unplugged), before cleaning</td>
+<td style="text-align: right;">23,122,036</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>Valid discharge intervals</td>
+<td style="text-align: right;">18,105,492</td>
+<td style="text-align: right;">32,872</td>
+</tr>
+<tr class="odd">
+<td>Discharge sessions</td>
+<td style="text-align: right;">1,485,687</td>
+<td style="text-align: right;">32,841</td>
+</tr>
+<tr class="even">
+<td>Sessions ≥ 30 min and ≥ 5 points</td>
+<td style="text-align: right;">703,950</td>
+<td style="text-align: right;">28,524</td>
+</tr>
+<tr class="odd">
+<td><strong>Analysis set</strong> (Android 4–7, reliable indicator)</td>
+<td style="text-align: right;"><strong>684,072</strong></td>
+<td style="text-align: right;"><strong>27,074</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Main cleaning steps:</p>
+<ul>
+<li>The devices table contained every phone exactly 7 times (an export artefact); it was deduplicated.</li>
+<li>The battery level is recorded as 0–100 (not 0–1 as documented); 62 samples above 100 were removed.</li>
+<li>Samples dated before the phone’s registration or after the data snapshot (August 2020), including clock defaults such as 1970, were removed.</li>
+<li>“Not charging” samples with the charger unplugged behave like real discharge and were kept together with “Discharging”.</li>
+</ul>
+</section>
+<section id="from-samples-to-sessions" class="level2">
+<h2 class="anchored" data-anchor-id="from-samples-to-sessions">From samples to sessions</h2>
+<p><strong>Intervals.</strong> For each pair of consecutive samples of the same phone, the rate is the battery points lost divided by the hours elapsed. An interval is valid when the two samples and the one before are discharging, and the level goes down. The first interval after unplugging is dropped: the battery is somewhere inside a 1 % step, so it measures the time to the next boundary, not a full point.</p>
+<p><strong>Why sessions.</strong> Single intervals are not reliable: 12 % of the 1-point steps take less than 36 seconds (faster than 100 % per hour), because the battery indicator stalls and then catches up. Consecutive valid intervals were therefore grouped into <strong>discharge sessions</strong>. The session rate is total points lost divided by total hours, and usage variables are weighted by time. Intervals longer than 12 hours were removed first, so a long gap always starts a new session. Sessions shorter than 30 minutes or with a drop below 5 points were excluded.</p>
+<p><img src="assets/rate_distribution_of_discharge_per_session.png" class="img-fluid" alt="Histogram of the discharge rate per session on a log scale, with a peak around 12 to 15 percent per hour."></p>
+<p>The median session drains <strong>10.8 % per hour</strong> (about 9 hours of battery). Half of the sessions are between 5.3 and 19.4 % per hour. The distribution is close to symmetric on a log scale, so the models use the log of the rate and effects are read as percentages.</p>
+<p><strong>Phones with an unreliable indicator.</strong> For each phone, I measured the share of its intervals faster than 100 % per hour. A typical phone has about 5 %. Phones above 50 % were flagged (2.4 % of sessions), excluded from the main analysis and included in a robustness check.</p>
+</section>
+<section id="usage-screen-time-dominates" class="level2">
+<h2 class="anchored" data-anchor-id="usage-screen-time-dominates">Usage: screen time dominates</h2>
+<p><img src="assets/discharge_rate_and_screen_time.png" class="img-fluid" alt="Line chart: the median discharge rate rises from about 4.6 percent per hour when the screen is on less than 10 percent of the time to about 16 percent per hour when it is on almost all the time."></p>
+<p>Before any model, the median rate rises from 4.6 % per hour in sessions with the screen on less than 10 % of the time to 16.2 % per hour when the screen is on almost all the time.</p>
+<p>A linear model of the log rate on usage explains <strong>21 %</strong> of the variation between sessions (R² = 0.207). Usage matters, but most of the variation lies elsewhere.</p>
+</section>
+<section id="separating-the-phone-from-the-user-mixed-models" class="level2">
+<h2 class="anchored" data-anchor-id="separating-the-phone-from-the-user-mixed-models">Separating the phone from the user: mixed models</h2>
+<p>Sessions from the same phone are not independent. A mixed model with one random intercept per phone compares sessions <strong>within the same phone</strong>, so stable differences between phones and users no longer distort the usage effects.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable (from 0 to 100 % of the session)</th>
+<th style="text-align: right;">Simple regression</th>
+<th style="text-align: right;"><strong>Mixed model</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Screen on</td>
+<td style="text-align: right;">+225 %</td>
+<td style="text-align: right;"><strong>+205 %</strong></td>
+</tr>
+<tr class="even">
+<td>Manual brightness (0 → maximum)</td>
+<td style="text-align: right;">+6 %</td>
+<td style="text-align: right;"><strong>+27 %</strong></td>
+</tr>
+<tr class="odd">
+<td>Bluetooth on</td>
+<td style="text-align: right;">−2 %</td>
+<td style="text-align: right;"><strong>+4 %</strong></td>
+</tr>
+<tr class="even">
+<td>Location on</td>
+<td style="text-align: right;">0 %</td>
+<td style="text-align: right;"><strong>+3 %</strong></td>
+</tr>
+<tr class="odd">
+<td>Battery saver on</td>
+<td style="text-align: right;">−5 %</td>
+<td style="text-align: right;"><strong>−5 %</strong></td>
+</tr>
+<tr class="even">
+<td>Wi-Fi (vs.&nbsp;mobile data)</td>
+<td style="text-align: right;">−4 %</td>
+<td style="text-align: right;"><strong>+8 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two effects change a lot. Brightness looks almost irrelevant across phones but adds about 27 % within the same phone. Bluetooth and location even change sign. Comparing phones with each other mixes the effect of a setting with the type of phone and user that tends to use it. The Wi-Fi effect is best read as context: Wi-Fi sessions are often at home, where people watch more video.</p>
+<section id="how-much-does-each-source-explain" class="level3">
+<h3 class="anchored" data-anchor-id="how-much-does-each-source-explain">How much does each source explain?</h3>
+<p>The variance of the log rate was split between phones and within phones, before and after adding usage and the Android version:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th style="text-align: right;">Share of variation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Measured usage (screen, brightness, network, Bluetooth, GPS…)</td>
+<td style="text-align: right;">19 %</td>
+</tr>
+<tr class="even">
+<td>Android version</td>
+<td style="text-align: right;">2 %</td>
+</tr>
+<tr class="odd">
+<td>The specific phone (hardware, battery wear, indicator quality)</td>
+<td style="text-align: right;">27 %</td>
+</tr>
+<tr class="even">
+<td>Not explained (apps and CPU load, measurement noise)</td>
+<td style="text-align: right;">52 %</td>
+</tr>
+</tbody>
+</table>
+<p>Without any predictors, 33 % of the variation is between phones (intraclass correlation = 0.33).</p>
+<p><img src="assets/device_effects.png" class="img-fluid" alt="Histogram of the estimated effect of each phone, centered near zero, with most phones between minus 22 and plus 30 percent and a long tail to the right."></p>
+<p>Under the same usage and Android version, the middle half of phones drain between <strong>22 % less and 30 % more</strong> than a typical phone, with a long tail of phones that drain much more. Among manufacturers with at least 100 phones, median effects range from −20 % (Vodafone) to +40 % (Haier). The largest brands (Samsung, Huawei, Motorola, Lenovo, Sony) are close to zero.</p>
+</section>
+</section>
+<section id="android-versions" class="level2">
+<h2 class="anchored" data-anchor-id="android-versions">Android versions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Android version (vs.&nbsp;Android 4)</th>
+<th style="text-align: right;">Raw median rate</th>
+<th style="text-align: right;"><strong>Effect, same usage</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Android 4</td>
+<td style="text-align: right;">11.6 % / h</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>Android 5</td>
+<td style="text-align: right;">11.3 % / h</td>
+<td style="text-align: right;"><strong>−8 %</strong></td>
+</tr>
+<tr class="odd">
+<td>Android 6</td>
+<td style="text-align: right;">10.1 % / h</td>
+<td style="text-align: right;"><strong>−13 %</strong></td>
+</tr>
+<tr class="even">
+<td>Android 7</td>
+<td style="text-align: right;">10.3 % / h</td>
+<td style="text-align: right;"><strong>−30 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Raw medians differ by only about 10 %. Under the same usage, Android 7 drains 30 % less than Android 4. The difference was hidden because Android 7 users keep the screen on more often (71 % of the time vs.&nbsp;62 % on Android 4).</p>
+<p>Two caveats matter here. First, each phone has a single recorded Android version, and newer versions run on newer hardware, so this effect mixes the operating system with the hardware generation. Second, the version explains only 2 % of the variation: the effect is clear, but other sources of variation are much larger.</p>
+</section>
+<section id="anomalous-consumption" class="level2">
+<h2 class="anchored" data-anchor-id="anomalous-consumption">Anomalous consumption</h2>
+<p>Residuals of the mixed model compare each session with what is expected <strong>for that phone and that usage</strong>. 1.6 % of sessions drain at least 3.9 times more than expected.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Normal sessions</th>
+<th style="text-align: right;"><strong>Anomalous sessions</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Screen on (share of time)</td>
+<td style="text-align: right;">80 %</td>
+<td style="text-align: right;"><strong>25 %</strong></td>
+</tr>
+<tr class="even">
+<td>Wi-Fi (share of time)</td>
+<td style="text-align: right;">48 %</td>
+<td style="text-align: right;"><strong>10 %</strong></td>
+</tr>
+<tr class="odd">
+<td>Battery temperature</td>
+<td style="text-align: right;">30.9 °C</td>
+<td style="text-align: right;"><strong>32.2 °C</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Anomalous sessions drain fast with the screen mostly off, on mobile data, and the battery is warmer. This is the signature of <strong>real background activity</strong> — an app that keeps the phone awake, navigation, streaming or a weak mobile signal — rather than a measurement error.</p>
+</section>
+<section id="the-measurement-is-part-of-the-problem" class="level2">
+<h2 class="anchored" data-anchor-id="the-measurement-is-part-of-the-problem">The measurement is part of the problem</h2>
+<section id="the-app-samples-events-not-time" class="level3">
+<h3 class="anchored" data-anchor-id="the-app-samples-events-not-time">1. The app samples events, not time</h3>
+<p><img src="assets/event_sampling_bias.png" class="img-fluid" alt="Paired bar chart: slow drain under 5 percent per hour accounts for 64 percent of the time but only 12 percent of the samples, while drain above 100 percent per hour accounts for 12.5 percent of the samples but 0.5 percent of the time."></p>
+<p>Slow drain (under 5 % per hour) fills 64 % of the time but only 12 % of the samples. Very fast drain fills 0.5 % of the time but 12.5 % of the samples. The median rate per interval is 24 % per hour; the time-weighted rate is 8.1 % per hour. <strong>Any statistic computed per sample overstates drain about three-fold.</strong></p>
+</section>
+<section id="short-sessions-are-noisier" class="level3">
+<h3 class="anchored" data-anchor-id="short-sessions-are-noisier">2. Short sessions are noisier</h3>
+<p><img src="assets/quantization_noise.png" class="img-fluid" alt="Bar chart: the within-phone standard deviation of the log rate falls from 0.85 in sessions losing 5 to 9 points to 0.67 in sessions losing 40 or more points."></p>
+<p>Within the same phone, the spread of the log rate falls from 0.85 in sessions that lose 5–9 points to 0.67 in sessions that lose 40 points or more. The 1 % resolution explains only a small part of this; most of the extra noise comes from the indicator’s delays and from short bursts of use.</p>
+</section>
+<section id="some-battery-indicators-jump" class="level3">
+<h3 class="anchored" data-anchor-id="some-battery-indicators-jump">3. Some battery indicators jump</h3>
+<p><img src="assets/gauge_quality.png" class="img-fluid" alt="Histogram of the share of 1 percent steps faster than 36 seconds per phone: most phones are below 15 percent, with a long tail up to 100 percent."></p>
+<p>The typical phone has 6 % of 1-point steps that are faster than physically plausible, but a small group of phones jumps very often. Brands with the most jumps (ADVAN 18.7 %, Haier 18.3 %, Micromax 13.3 %, QMobile 11.5 %) are also among those with the highest drain in the mixed model, so part of their excess drain is likely a measurement artefact. Other brands drain more with a normal indicator (Alps, Asus), which points to real consumption.</p>
+</section>
+<section id="the-percentage-falls-faster-when-the-battery-is-low" class="level3">
+<h3 class="anchored" data-anchor-id="the-percentage-falls-faster-when-the-battery-is-low">4. The percentage falls faster when the battery is low</h3>
+<p><img src="assets/level_pace.png" class="img-fluid" alt="Line chart: the median seconds needed to lose one point fall steadily from full to empty battery, for both screen on and screen off."></p>
+<p>Across all phones, the last 10 % seems to fall twice as fast as the first 10 %. Part of this is selection: phones that drain fast are the ones that reach low levels. Comparing each phone with itself (3,167 phones with data at every level), the pace is flat from 100 % to 50 % and then speeds up, so that the last 10 % falls about <strong>1.45 times faster</strong> than the top half. This matches the voltage curve of a lithium battery; part is physical and part is probably the indicator.</p>
+</section>
+</section>
+<section id="robustness" class="level2">
+<h2 class="anchored" data-anchor-id="robustness">Robustness</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Main</th>
+<th style="text-align: right;">With unreliable indicators</th>
+<th style="text-align: right;">Long sessions only (≥ 1 h, ≥ 10 points)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sessions</td>
+<td style="text-align: right;">684,072</td>
+<td style="text-align: right;">701,301</td>
+<td style="text-align: right;">468,769</td>
+</tr>
+<tr class="even">
+<td>Phones</td>
+<td style="text-align: right;">27,074</td>
+<td style="text-align: right;">28,392</td>
+<td style="text-align: right;">24,389</td>
+</tr>
+<tr class="odd">
+<td>Screen on</td>
+<td style="text-align: right;">+205 %</td>
+<td style="text-align: right;">+205 %</td>
+<td style="text-align: right;">+156 %</td>
+</tr>
+<tr class="even">
+<td>Manual brightness</td>
+<td style="text-align: right;">+27 %</td>
+<td style="text-align: right;">+27 %</td>
+<td style="text-align: right;">+22 %</td>
+</tr>
+<tr class="odd">
+<td>Android 7 vs.&nbsp;4</td>
+<td style="text-align: right;">−30 %</td>
+<td style="text-align: right;">−32 %</td>
+<td style="text-align: right;">−25 %</td>
+</tr>
+<tr class="even">
+<td>Variance between phones</td>
+<td style="text-align: right;">0.243</td>
+<td style="text-align: right;">0.269</td>
+<td style="text-align: right;">0.215</td>
+</tr>
+<tr class="odd">
+<td>Variance within phone</td>
+<td style="text-align: right;">0.470</td>
+<td style="text-align: right;">0.480</td>
+<td style="text-align: right;">0.409</td>
+</tr>
+</tbody>
+</table>
+<p>All effects keep the same direction and order. In long sessions, both variances are lower, which confirms that part of the unexplained variation is measurement noise.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li><strong>Volunteers.</strong> The data come from people who installed a battery-monitoring app; they may use their phones differently from the general population.</li>
+<li><strong>Only Android 4 to 7.</strong> From Android 8, the system limits apps running in the background, so the app could rarely record data. Android 8 and later are almost missing (about 2,600 sessions), and the results may not apply to modern phones.</li>
+<li><strong>Android version is mixed with hardware.</strong> Each phone has a single recorded version, and newer versions run on newer hardware.</li>
+<li><strong>Important usage is not measured.</strong> There is no reliable data on apps or CPU load (the CPU column contains invalid values), which is the most likely reason why half of the variation is not explained.</li>
+<li><strong>The battery percentage is an estimate.</strong> We can show that the measurement is uneven, but not measure its true error. The phone effect mixes real consumption with indicator quality.</li>
+<li><strong>Quiet periods are under-represented.</strong> Because sampling follows battery events, idle time produces few samples and long gaps (the average screen-on share in sessions is 74 %).</li>
+<li><strong>Associations, not causes.</strong> The models describe how drain changes with usage; some variables, such as Wi-Fi, act as context.</li>
+</ul>
+</section>
+<section id="methods-and-code" class="level2">
+<h2 class="anchored" data-anchor-id="methods-and-code">Methods and code</h2>
+<p>All code is in the <a href="https://github.com/Alejandro-github-mx/android-battery-drain">GitHub repository</a>: DuckDB for SQL extraction (window functions for consecutive samples), pandas for data preparation, and statsmodels for linear and mixed models.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Notebook</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>01_download.ipynb</code></td>
+<td>Download, schema checks and data-quality findings</td>
+</tr>
+<tr class="even">
+<td><code>02_extraction.ipynb</code></td>
+<td>Discharge intervals with <code>LAG</code>, prototyped in pandas on one phone</td>
+</tr>
+<tr class="odd">
+<td><code>03_sessions.ipynb</code></td>
+<td>Discharge sessions, time-weighted usage variables, indicator quality</td>
+</tr>
+<tr class="even">
+<td><code>04_models.ipynb</code></td>
+<td>Linear and mixed models, variance decomposition, anomalies, robustness</td>
+</tr>
+<tr class="odd">
+<td><code>05_measurement.ipynb</code></td>
+<td>Sampling bias, noise, indicator jumps, pace by battery level</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="data-source-and-citation" class="level2">
+<h2 class="anchored" data-anchor-id="data-source-and-citation">Data source and citation</h2>
+<p>Data: <a href="https://www.kaggle.com/datasets/hmatalonga/greenhub-farmer">GreenHub Farmer on Kaggle</a>, Apache 2.0 license.</p>
+<p>Matalonga, H., Cabral, B., Castor, F., Couto, M., Pereira, R., de Sousa, S. M., &amp; Fernandes, J. P. (2019). GreenHub Farmer: Real-world data for Android energy mining. <em>Proceedings of the 16th International Conference on Mining Software Repositories (MSR ’19)</em>, 171–175. <a href="https://doi.org/10.1109/MSR.2019.00034" class="uri">https://doi.org/10.1109/MSR.2019.00034</a></p>
+<p>Pereira, R. et al.&nbsp;(2021). GreenHub: a large-scale collaborative dataset to battery consumption analysis of Android devices. <em>Empirical Software Engineering</em>, 26, 38.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Alejandro-github-mx\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

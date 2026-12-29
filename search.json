@@ -1,5 +1,124 @@
 [
   {
+    "objectID": "projects/android-battery-drain.html",
+    "href": "projects/android-battery-drain.html",
+    "title": "What explains battery drain on Android phones?",
+    "section": "",
+    "text": "Using 49 million battery samples from real Android phones (GreenHub Farmer), I built 684,072 discharge sessions from 27,074 phones and modelled the discharge rate with mixed models, with one random effect per phone.\n\nThe phone matters more than measured usage. The specific phone explains 27 % of the variation in discharge rate, measured usage 19 % and the Android version only 2 %. The remaining 52 % changes from session to session and is not explained by the data (apps and CPU load are not recorded).\nScreen time is by far the strongest usage factor. With the same phone, a session with the screen always on drains about 3 times faster (+205 %) than a session with the screen always off.\nNewer Android versions drain less under the same usage (−30 % on Android 7 vs. Android 4), but raw averages hide this because Android 7 users keep the screen on more.\nThe measurement is part of the problem. The battery percentage is an estimate that is sampled by events, moves in 1 % steps, sometimes jumps, and falls faster when the battery is low. Statistics computed per sample overstate drain three-fold, and part of the differences between brands is measurement quality, not consumption."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#summary",
+    "href": "projects/android-battery-drain.html#summary",
+    "title": "What explains battery drain on Android phones?",
+    "section": "",
+    "text": "Using 49 million battery samples from real Android phones (GreenHub Farmer), I built 684,072 discharge sessions from 27,074 phones and modelled the discharge rate with mixed models, with one random effect per phone.\n\nThe phone matters more than measured usage. The specific phone explains 27 % of the variation in discharge rate, measured usage 19 % and the Android version only 2 %. The remaining 52 % changes from session to session and is not explained by the data (apps and CPU load are not recorded).\nScreen time is by far the strongest usage factor. With the same phone, a session with the screen always on drains about 3 times faster (+205 %) than a session with the screen always off.\nNewer Android versions drain less under the same usage (−30 % on Android 7 vs. Android 4), but raw averages hide this because Android 7 users keep the screen on more.\nThe measurement is part of the problem. The battery percentage is an estimate that is sampled by events, moves in 1 % steps, sometimes jumps, and falls faster when the battery is low. Statistics computed per sample overstate drain three-fold, and part of the differences between brands is measurement quality, not consumption."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#question-and-motivation",
+    "href": "projects/android-battery-drain.html#question-and-motivation",
+    "title": "What explains battery drain on Android phones?",
+    "section": "Question and motivation",
+    "text": "Question and motivation\nIn a job interview, I was shown a battery-drain chart of a device and asked what I would do with it. This project answers the question with statistical methods:\n\nWhat explains battery drain: the device, the Android version, or how it is used?\n\nThe approach has five steps: (1) define a discharge rate from consecutive samples; (2) model the expected drain given usage and treat large residuals as anomalous consumption; (3) separate the phone from the user with mixed models; (4) compare Android versions under the same usage; and (5) question the measurement itself."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#data",
+    "href": "projects/android-battery-drain.html#data",
+    "title": "What explains battery drain on Android phones?",
+    "section": "Data",
+    "text": "Data\nThe data come from GreenHub Farmer (Kaggle), collected by the BatteryHub app. The app records a sample every time the battery level changes, usually every 1 %. Each sample includes the battery state, charger, screen, brightness, network, Bluetooth, location, battery saver and temperature. A separate table describes each phone (model, manufacturer, Android version).\n\n\n\n\n\n\n\n\nStep\nSamples / units\nPhones\n\n\n\n\nRaw samples\n49,296,315\n307,617 registered\n\n\nPhones with at least one sample\n—\n44,115\n\n\nDischarge samples (unplugged), before cleaning\n23,122,036\n—\n\n\nValid discharge intervals\n18,105,492\n32,872\n\n\nDischarge sessions\n1,485,687\n32,841\n\n\nSessions ≥ 30 min and ≥ 5 points\n703,950\n28,524\n\n\nAnalysis set (Android 4–7, reliable indicator)\n684,072\n27,074\n\n\n\nMain cleaning steps:\n\nThe devices table contained every phone exactly 7 times (an export artefact); it was deduplicated.\nThe battery level is recorded as 0–100 (not 0–1 as documented); 62 samples above 100 were removed.\nSamples dated before the phone’s registration or after the data snapshot (August 2020), including clock defaults such as 1970, were removed.\n“Not charging” samples with the charger unplugged behave like real discharge and were kept together with “Discharging”."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#from-samples-to-sessions",
+    "href": "projects/android-battery-drain.html#from-samples-to-sessions",
+    "title": "What explains battery drain on Android phones?",
+    "section": "From samples to sessions",
+    "text": "From samples to sessions\nIntervals. For each pair of consecutive samples of the same phone, the rate is the battery points lost divided by the hours elapsed. An interval is valid when the two samples and the one before are discharging, and the level goes down. The first interval after unplugging is dropped: the battery is somewhere inside a 1 % step, so it measures the time to the next boundary, not a full point.\nWhy sessions. Single intervals are not reliable: 12 % of the 1-point steps take less than 36 seconds (faster than 100 % per hour), because the battery indicator stalls and then catches up. Consecutive valid intervals were therefore grouped into discharge sessions. The session rate is total points lost divided by total hours, and usage variables are weighted by time. Intervals longer than 12 hours were removed first, so a long gap always starts a new session. Sessions shorter than 30 minutes or with a drop below 5 points were excluded.\n\nThe median session drains 10.8 % per hour (about 9 hours of battery). Half of the sessions are between 5.3 and 19.4 % per hour. The distribution is close to symmetric on a log scale, so the models use the log of the rate and effects are read as percentages.\nPhones with an unreliable indicator. For each phone, I measured the share of its intervals faster than 100 % per hour. A typical phone has about 5 %. Phones above 50 % were flagged (2.4 % of sessions), excluded from the main analysis and included in a robustness check."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#usage-screen-time-dominates",
+    "href": "projects/android-battery-drain.html#usage-screen-time-dominates",
+    "title": "What explains battery drain on Android phones?",
+    "section": "Usage: screen time dominates",
+    "text": "Usage: screen time dominates\n\nBefore any model, the median rate rises from 4.6 % per hour in sessions with the screen on less than 10 % of the time to 16.2 % per hour when the screen is on almost all the time.\nA linear model of the log rate on usage explains 21 % of the variation between sessions (R² = 0.207). Usage matters, but most of the variation lies elsewhere."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#separating-the-phone-from-the-user-mixed-models",
+    "href": "projects/android-battery-drain.html#separating-the-phone-from-the-user-mixed-models",
+    "title": "What explains battery drain on Android phones?",
+    "section": "Separating the phone from the user: mixed models",
+    "text": "Separating the phone from the user: mixed models\nSessions from the same phone are not independent. A mixed model with one random intercept per phone compares sessions within the same phone, so stable differences between phones and users no longer distort the usage effects.\n\n\n\n\n\n\n\n\nVariable (from 0 to 100 % of the session)\nSimple regression\nMixed model\n\n\n\n\nScreen on\n+225 %\n+205 %\n\n\nManual brightness (0 → maximum)\n+6 %\n+27 %\n\n\nBluetooth on\n−2 %\n+4 %\n\n\nLocation on\n0 %\n+3 %\n\n\nBattery saver on\n−5 %\n−5 %\n\n\nWi-Fi (vs. mobile data)\n−4 %\n+8 %\n\n\n\nTwo effects change a lot. Brightness looks almost irrelevant across phones but adds about 27 % within the same phone. Bluetooth and location even change sign. Comparing phones with each other mixes the effect of a setting with the type of phone and user that tends to use it. The Wi-Fi effect is best read as context: Wi-Fi sessions are often at home, where people watch more video.\n\nHow much does each source explain?\nThe variance of the log rate was split between phones and within phones, before and after adding usage and the Android version:\n\n\n\n\n\n\n\nSource\nShare of variation\n\n\n\n\nMeasured usage (screen, brightness, network, Bluetooth, GPS…)\n19 %\n\n\nAndroid version\n2 %\n\n\nThe specific phone (hardware, battery wear, indicator quality)\n27 %\n\n\nNot explained (apps and CPU load, measurement noise)\n52 %\n\n\n\nWithout any predictors, 33 % of the variation is between phones (intraclass correlation = 0.33).\n\nUnder the same usage and Android version, the middle half of phones drain between 22 % less and 30 % more than a typical phone, with a long tail of phones that drain much more. Among manufacturers with at least 100 phones, median effects range from −20 % (Vodafone) to +40 % (Haier). The largest brands (Samsung, Huawei, Motorola, Lenovo, Sony) are close to zero."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#android-versions",
+    "href": "projects/android-battery-drain.html#android-versions",
+    "title": "What explains battery drain on Android phones?",
+    "section": "Android versions",
+    "text": "Android versions\n\n\n\n\n\n\n\n\nAndroid version (vs. Android 4)\nRaw median rate\nEffect, same usage\n\n\n\n\nAndroid 4\n11.6 % / h\n—\n\n\nAndroid 5\n11.3 % / h\n−8 %\n\n\nAndroid 6\n10.1 % / h\n−13 %\n\n\nAndroid 7\n10.3 % / h\n−30 %\n\n\n\nRaw medians differ by only about 10 %. Under the same usage, Android 7 drains 30 % less than Android 4. The difference was hidden because Android 7 users keep the screen on more often (71 % of the time vs. 62 % on Android 4).\nTwo caveats matter here. First, each phone has a single recorded Android version, and newer versions run on newer hardware, so this effect mixes the operating system with the hardware generation. Second, the version explains only 2 % of the variation: the effect is clear, but other sources of variation are much larger."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#anomalous-consumption",
+    "href": "projects/android-battery-drain.html#anomalous-consumption",
+    "title": "What explains battery drain on Android phones?",
+    "section": "Anomalous consumption",
+    "text": "Anomalous consumption\nResiduals of the mixed model compare each session with what is expected for that phone and that usage. 1.6 % of sessions drain at least 3.9 times more than expected.\n\n\n\n\nNormal sessions\nAnomalous sessions\n\n\n\n\nScreen on (share of time)\n80 %\n25 %\n\n\nWi-Fi (share of time)\n48 %\n10 %\n\n\nBattery temperature\n30.9 °C\n32.2 °C\n\n\n\nAnomalous sessions drain fast with the screen mostly off, on mobile data, and the battery is warmer. This is the signature of real background activity — an app that keeps the phone awake, navigation, streaming or a weak mobile signal — rather than a measurement error."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#the-measurement-is-part-of-the-problem",
+    "href": "projects/android-battery-drain.html#the-measurement-is-part-of-the-problem",
+    "title": "What explains battery drain on Android phones?",
+    "section": "The measurement is part of the problem",
+    "text": "The measurement is part of the problem\n\n1. The app samples events, not time\n\nSlow drain (under 5 % per hour) fills 64 % of the time but only 12 % of the samples. Very fast drain fills 0.5 % of the time but 12.5 % of the samples. The median rate per interval is 24 % per hour; the time-weighted rate is 8.1 % per hour. Any statistic computed per sample overstates drain about three-fold.\n\n\n2. Short sessions are noisier\n\nWithin the same phone, the spread of the log rate falls from 0.85 in sessions that lose 5–9 points to 0.67 in sessions that lose 40 points or more. The 1 % resolution explains only a small part of this; most of the extra noise comes from the indicator’s delays and from short bursts of use.\n\n\n3. Some battery indicators jump\n\nThe typical phone has 6 % of 1-point steps that are faster than physically plausible, but a small group of phones jumps very often. Brands with the most jumps (ADVAN 18.7 %, Haier 18.3 %, Micromax 13.3 %, QMobile 11.5 %) are also among those with the highest drain in the mixed model, so part of their excess drain is likely a measurement artefact. Other brands drain more with a normal indicator (Alps, Asus), which points to real consumption.\n\n\n4. The percentage falls faster when the battery is low\n\nAcross all phones, the last 10 % seems to fall twice as fast as the first 10 %. Part of this is selection: phones that drain fast are the ones that reach low levels. Comparing each phone with itself (3,167 phones with data at every level), the pace is flat from 100 % to 50 % and then speeds up, so that the last 10 % falls about 1.45 times faster than the top half. This matches the voltage curve of a lithium battery; part is physical and part is probably the indicator."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#robustness",
+    "href": "projects/android-battery-drain.html#robustness",
+    "title": "What explains battery drain on Android phones?",
+    "section": "Robustness",
+    "text": "Robustness\n\n\n\n\n\n\n\n\n\n\nMain\nWith unreliable indicators\nLong sessions only (≥ 1 h, ≥ 10 points)\n\n\n\n\nSessions\n684,072\n701,301\n468,769\n\n\nPhones\n27,074\n28,392\n24,389\n\n\nScreen on\n+205 %\n+205 %\n+156 %\n\n\nManual brightness\n+27 %\n+27 %\n+22 %\n\n\nAndroid 7 vs. 4\n−30 %\n−32 %\n−25 %\n\n\nVariance between phones\n0.243\n0.269\n0.215\n\n\nVariance within phone\n0.470\n0.480\n0.409\n\n\n\nAll effects keep the same direction and order. In long sessions, both variances are lower, which confirms that part of the unexplained variation is measurement noise."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#limitations",
+    "href": "projects/android-battery-drain.html#limitations",
+    "title": "What explains battery drain on Android phones?",
+    "section": "Limitations",
+    "text": "Limitations\n\nVolunteers. The data come from people who installed a battery-monitoring app; they may use their phones differently from the general population.\nOnly Android 4 to 7. From Android 8, the system limits apps running in the background, so the app could rarely record data. Android 8 and later are almost missing (about 2,600 sessions), and the results may not apply to modern phones.\nAndroid version is mixed with hardware. Each phone has a single recorded version, and newer versions run on newer hardware.\nImportant usage is not measured. There is no reliable data on apps or CPU load (the CPU column contains invalid values), which is the most likely reason why half of the variation is not explained.\nThe battery percentage is an estimate. We can show that the measurement is uneven, but not measure its true error. The phone effect mixes real consumption with indicator quality.\nQuiet periods are under-represented. Because sampling follows battery events, idle time produces few samples and long gaps (the average screen-on share in sessions is 74 %).\nAssociations, not causes. The models describe how drain changes with usage; some variables, such as Wi-Fi, act as context."
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#methods-and-code",
+    "href": "projects/android-battery-drain.html#methods-and-code",
+    "title": "What explains battery drain on Android phones?",
+    "section": "Methods and code",
+    "text": "Methods and code\nAll code is in the GitHub repository: DuckDB for SQL extraction (window functions for consecutive samples), pandas for data preparation, and statsmodels for linear and mixed models.\n\n\n\n\n\n\n\nNotebook\nContent\n\n\n\n\n01_download.ipynb\nDownload, schema checks and data-quality findings\n\n\n02_extraction.ipynb\nDischarge intervals with LAG, prototyped in pandas on one phone\n\n\n03_sessions.ipynb\nDischarge sessions, time-weighted usage variables, indicator quality\n\n\n04_models.ipynb\nLinear and mixed models, variance decomposition, anomalies, robustness\n\n\n05_measurement.ipynb\nSampling bias, noise, indicator jumps, pace by battery level"
+  },
+  {
+    "objectID": "projects/android-battery-drain.html#data-source-and-citation",
+    "href": "projects/android-battery-drain.html#data-source-and-citation",
+    "title": "What explains battery drain on Android phones?",
+    "section": "Data source and citation",
+    "text": "Data source and citation\nData: GreenHub Farmer on Kaggle, Apache 2.0 license.\nMatalonga, H., Cabral, B., Castor, F., Couto, M., Pereira, R., de Sousa, S. M., & Fernandes, J. P. (2019). GreenHub Farmer: Real-world data for Android energy mining. Proceedings of the 16th International Conference on Mining Software Repositories (MSR ’19), 171–175. https://doi.org/10.1109/MSR.2019.00034\nPereira, R. et al. (2021). GreenHub: a large-scale collaborative dataset to battery consumption analysis of Android devices. Empirical Software Engineering, 26, 38."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Alejandro Guzman Rivera",
+    "section": "",
+    "text": "I design, audit and validate the instruments that organisations use to measure people: questionnaires, scales and the data pipelines behind them. I come from survey methodology. My focus is checking whether a measure actually captures what it claims to, and whether its results can be trusted.\nWhat sets my work apart is that I bring that same validation rigour to other kinds of data. A performance metric, a sports model or a business KPI is an instrument too, and it deserves the same scrutiny: reliability, agreement with established measures, and clear limits on what it can tell us.\nI work in Python and SQL (DuckDB, pandas, statsmodels) and publish reproducible reports with Quarto."
+  },
+  {
+    "objectID": "index.html#projects",
+    "href": "index.html#projects",
+    "title": "Alejandro Guzman Rivera",
+    "section": "Projects",
+    "text": "Projects\nPredicting motor insurance claims: GLM vs. gradient boosting Poisson GLMs and a gradient boosting model on 678,007 French motor insurance policies. The boosted model ranks risk better (Gini 0.331 vs. 0.287) and avoids the GLM’s pattern of overcharging safe drivers and undercharging risky ones; the GLM stays easier to explain. Report · Code\nValidating an expected-goals model against StatsBomb A transparent xG model built from open data for the Serie A 2015/16 season, tested for agreement with a proprietary industry model. A simple model matches StatsBomb almost perfectly for player-season totals (ICC = 0.98), but not shot by shot. Report · Code"
+  },
+  {
+    "objectID": "index.html#contact",
+    "href": "index.html#contact",
+    "title": "Alejandro Guzman Rivera",
+    "section": "Contact",
+    "text": "Contact\nGitHub · LinkedIn"
+  },
+  {
     "objectID": "projects/motor-claim-frequency.html",
     "href": "projects/motor-claim-frequency.html",
     "title": "Does gradient boosting beat a simple GLM at predicting motor claim frequency?",
@@ -54,26 +173,5 @@
     "title": "Does gradient boosting beat a simple GLM at predicting motor claim frequency?",
     "section": "Tools",
     "text": "Tools\nPython (pandas, statsmodels, scikit-learn, matplotlib), SQL (DuckDB), Jupyter, Git"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Alejandro Guzman Rivera",
-    "section": "",
-    "text": "I design, audit and validate the instruments that organisations use to measure people: questionnaires, scales and the data pipelines behind them. I come from survey methodology. My focus is checking whether a measure actually captures what it claims to, and whether its results can be trusted.\nWhat sets my work apart is that I bring that same validation rigour to other kinds of data. A performance metric, a sports model or a business KPI is an instrument too, and it deserves the same scrutiny: reliability, agreement with established measures, and clear limits on what it can tell us.\nI work in Python and SQL (DuckDB, pandas, statsmodels) and publish reproducible reports with Quarto."
-  },
-  {
-    "objectID": "index.html#projects",
-    "href": "index.html#projects",
-    "title": "Alejandro Guzman Rivera",
-    "section": "Projects",
-    "text": "Projects\nPredicting motor insurance claims: GLM vs. gradient boosting Poisson GLMs and a gradient boosting model on 678,007 French motor insurance policies. The boosted model ranks risk better (Gini 0.331 vs. 0.287) and avoids the GLM’s pattern of overcharging safe drivers and undercharging risky ones; the GLM stays easier to explain. Report · Code\nValidating an expected-goals model against StatsBomb A transparent xG model built from open data for the Serie A 2015/16 season, tested for agreement with a proprietary industry model. A simple model matches StatsBomb almost perfectly for player-season totals (ICC = 0.98), but not shot by shot. Report · Code"
-  },
-  {
-    "objectID": "index.html#contact",
-    "href": "index.html#contact",
-    "title": "Alejandro Guzman Rivera",
-    "section": "Contact",
-    "text": "Contact\nGitHub · LinkedIn"
   }
 ]
